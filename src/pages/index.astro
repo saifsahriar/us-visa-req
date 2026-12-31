@@ -35,6 +35,12 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'US
         <li class="visa-card"><a href={href}><span class="visa-info"><span class="visa-name">{name}</span><span class="visa-desc">{desc}</span></span><span class="chevron">›</span></a></li>
       ))}</ul>
     </section>
+    <section class="detail-section">
+      <h2>Student and work visa guides</h2>
+      <ul class="visa-list">{visas.slice(1).map(v => (
+        <li class="visa-card"><a href={`/us-visas/${v.slug}/`}><span class="visa-info"><span class="visa-name">{v.name}</span><span class="visa-desc">For {v.purpose}</span></span><span class="chevron">›</span></a></li>
+      ))}</ul>
+    </section>
   </main>
   <script>
     const cards = document.querySelectorAll<HTMLElement>('.country-card')

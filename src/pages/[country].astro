@@ -43,6 +43,7 @@ const jsonLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', it
           return <tr><td><a href={`/${country.slug}/${v.slug}/`}>{v.name}</a></td><td><span class={`pill pill-${st.tone}`}>{st.label}</span></td><td class="num">${v.fee}</td><td>{st.label === 'Suspended' || st.tone === 'ok' && v.slug !== 'b1-b2-tourist-visa' ? 'Not applicable' : val}</td></tr>
         })}</tbody>
       </table></div>
+      <p>Compare every country: {visas.slice(1).map((v, i) => <>{i > 0 && ', '}<a href={`/us-visas/${v.slug}/`}>{v.short}</a></>)}.</p>
     </section>
 
     {rate !== undefined && (

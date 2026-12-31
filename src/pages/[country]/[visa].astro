@@ -37,7 +37,7 @@ const jsonLd = [
   ] },
 ]
 ---
-<BaseLayout {title} {description} noindex={!indexable(country, visa)} {jsonLd}>
+<BaseLayout {title} {description} noindex={!indexable(visa)} {jsonLd}>
   <header class="site-header">
     <div class="hero-content">
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -98,6 +98,7 @@ const jsonLd = [
     </section>
 
     <section class="detail-section">
+      {!visitor && <p>Full guide: <a href={`/us-visas/${visa.slug}/`}>{visa.name} requirements and status for every country</a>.</p>}
       <h2>Other US visas for citizens of {n}</h2>
       <ul class="chips">{visas.filter(v => v.slug !== visa.slug).map(v => <li><a href={`/${country.slug}/${v.slug}/`}>{v.name}</a></li>)}</ul>
       <h2>Countries with a similar refusal rate</h2>

@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { countries, visas, meta, status, months, reviewedLabel, PROCLAMATION, type Visa } from '../../lib/visa'
+
+export function getStaticPaths() {
+  return visas.filter(v => v.slug !== 'b1-b2-tourist-visa').map(visa => ({ params: { visa: visa.slug }, props: { visa } }))
+}
+const { visa } = Astro.props as { visa: Visa }
+const rows = countries.map(c => ({ c, s: status(c, visa), m: c.validity[visa.slug] }))
+const blocked = rows.filter(r => r.s.label === 'Suspended')
+const exempt = rows.filter(r => r.s.tone === 'ok')
+const open = rows.filter(r => r.m && r.s.tone !== 'stop' && r.s.tone !== 'ok')
+const hasValidity = rows.filter(r => r.m).length > 50
+const longest = open.length ? Math.max(...open.map(r => r.m)) : 0
+const atLongest = open.filter(r => r.m === longest).length
+const short = open.filter(r => r.m <= 3).length
+const title = `US ${visa.name}: Requirements${hasValidity ? ', Validity' : ''} and Status by Country`
+const description = `$${visa.fee} fee, documents and steps for the US ${visa.short} visa, plus a table of all ${countries.length} countries: ${blocked.length} are currently suspended.`
+const site = 'https://usvisarequirements.com'
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: meta.reviewed,
+    mainEntityOfPage: `${site}/us-visas/${visa.slug}/`, author: { '@type': 'Organization', name: 'US Visa Requirements', url: `${site}/about/` } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'All countries', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: visa.name },
+  ] },
+]
+---
+<BaseLayout {title} {description} {jsonLd}>
+  <header class="site-header"><div class="hero-content">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">All countries</a><span class="separator">›</span><span>{visa.short}</span></nav>
+    <h1>US {visa.name} Requirements by Country</h1>
+    <p class="subtitle">For {visa.purpose}. Reviewed {reviewedLabel}.</p>
+  </div></header>
+  <main class="site-main narrow">
+    <section class="detail-section prose">
+      <h2>What depends on your nationality</h2>
+      <p>The documents and the ${visa.fee} fee are the same for everyone. Your passport changes {hasValidity ? 'two things: whether you can get the visa at all, and how long it lasts' : 'whether you can get the visa at all'}.</p>
+      <ul>
+        <li>Nationals of <strong>{blocked.length} countries</strong> are currently suspended from this visa, with limited exceptions, under <a href={PROCLAMATION}>Proclamation 10998</a>. {visa.inPartialBan ? 'That includes both the full and the partial suspension lists.' : 'Countries under the partial suspension are not blocked from this visa, though it may be issued for a shorter time.'}</li>
+        <li>Citizens of {exempt.length} countries ({exempt.map(r => r.c.name).join(', ')}) generally do not need the visa stamp.</li>
+        {hasValidity && <li>Among countries that are not suspended and have a figure in our table, {atLongest} get the longest validity, {months(longest)}. Another {short} get 3 months or less.</li>}
+      </ul>
+      {hasValidity && <p>Validity is the period in which you can use the visa to travel to the US. It is not how long you can stay. {visa.maxStay}</p>}
+      {!hasValidity && <p>{visa.maxStay}</p>}
+    </section>
+
+    <div class="search-wrapper"><input type="search" class="search-input" id="q" placeholder="Find your country" aria-label="Find your country" /></div>
+    <div class="table-wrap"><table class="data-table" id="t">
+      <thead><tr><th>Country</th><th>{visa.short} status</th>{hasValidity && <th>Maximum validity</th>}</tr></thead>
+      <tbody>{rows.map(({ c, s, m }) => (
+        <tr><td><a href={`/${c.slug}/`}>{c.name}</a></td><td><span class={`pill pill-${s.tone}`}>{s.label}</span></td>
+          {hasValidity && <td>{s.tone === 'stop' || s.tone === 'ok' ? 'Not applicable' : m ? months(m) : 'Check with embassy'}</td>}</tr>
+      ))}</tbody>
+    </table></div>
+    {hasValidity && <p>Validity comes from the State Department reciprocity schedule as collected in June 2026. “Check with embassy” means we could not read a clear figure.</p>}
+
+    <section class="detail-section">
+      <h2>Documents you need</h2>
+      <ul class="documents-list">{visa.docs.map(d => <li><span class="check-icon">✓</span><span>{d}</span></li>)}</ul>
+    </section>
+    <section class="detail-section prose">
+      <h2>How to apply</h2>
+      <ol>{visa.steps.map(x => <li>{x}</li>)}</ol>
+      <h2>What it costs</h2>
+      <ul><li>${visa.fee} visa application fee, non-refundable</li>{visa.extraCosts.map(x => <li>{x}</li>)}</ul>
+      {visa.slug === 'h1b-work-visa' && <p>A $100,000 payment on some new H-1B petitions was ordered in September 2025 and extended in September 2026, but federal courts have blocked it and it was not being collected in late 2026. Appeals continue, so your employer should confirm the position before filing.</p>}
+      <p>See <a href="/us-visa-fees/">all current US visa fees</a>, including which announced fees are not being collected.</p>
+    </section>
+    <section class="detail-section">
+      <h2>Other visa guides</h2>
+      <ul class="chips">{visas.filter(v => v.slug !== visa.slug && v.slug !== 'b1-b2-tourist-visa').map(v => <li><a href={`/us-visas/${v.slug}/`}>{v.name}</a></li>)}<li><a href="/us-visa-refusal-rates/">B1/B2 refusal rates</a></li></ul>
+      <div class="source-info"><span>Official page: <a href={visa.source}>State Department</a></span><span>Reviewed {reviewedLabel}</span></div>
+    </section>
+  </main>
+  <script>
+    const rows = [...document.querySelectorAll<HTMLTableRowElement>('#t tbody tr')]
+    document.querySelector<HTMLInputElement>('#q')!.addEventListener('input', e => {
+      const q = (e.target as HTMLInputElement).value.trim().toLowerCase()
+      rows.forEach(r => { r.hidden = !r.cells[0].textContent!.toLowerCase().includes(q) })
+    })
+  </script>
+</BaseLayout>
