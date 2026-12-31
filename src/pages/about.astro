@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { reviewedLabel, PROCLAMATION, BOND_RULE, RATES_SOURCE } from '../lib/visa'
+---
+<BaseLayout title="About This Site and Our Sources | US Visa Requirements" description="How US Visa Requirements collects, checks and updates its information, and what it does not cover.">
+  <header class="site-header"><div class="hero-content"><h1>About This Site</h1></div></header>
+  <main class="site-main narrow prose">
+    <p>US Visa Requirements shows what US visa rules mean for each nationality. It is an independent site. It is not run by or connected to the US government, and nothing here is legal advice.</p>
+    <h2>Where the information comes from</h2>
+    <ul>
+      <li><strong>Entry suspensions:</strong> <a href={PROCLAMATION}>Proclamation 10998</a>, read in full.</li>
+      <li><strong>Visa bonds:</strong> the <a href={BOND_RULE}>August 2026 final rule</a>. The country list is cross-checked against published copies of the State Department list.</li>
+      <li><strong>Refusal rates:</strong> the State Department’s <a href={RATES_SOURCE}>annual reports</a>, using the multi-year table compiled on Wikipedia (CC BY-SA 4.0).</li>
+      <li><strong>Visa validity:</strong> the State Department reciprocity schedule, collected in June 2026. Where we could not read a clear figure, we say so instead of guessing.</li>
+    </ul>
+    <h2>How it is updated</h2>
+    <p>Software checks weekly for new refusal data and new Federal Register documents on these topics. Policy lists are changed only after the legal text has been read. The last review was on {reviewedLabel}. Pages are produced from this shared dataset with the help of software, including AI tools.</p>
+    <h2>Before you act</h2>
+    <p>Rules can change with little notice. Confirm anything important with the US embassy or consulate where you will apply, or with a licensed immigration lawyer.</p>
+  </main>
+</BaseLayout>

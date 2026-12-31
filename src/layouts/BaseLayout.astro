@@ -1,13 +1,17 @@
 ---
 import '../styles/global.css'
+import { reviewedLabel } from '../lib/visa'
 
 interface Props {
   title: string
   description: string
   ogTitle?: string
+  noindex?: boolean
+  jsonLd?: object | object[]
 }
 
-const { title, description, ogTitle } = Astro.props
+const { title, description, ogTitle, noindex = false, jsonLd } = Astro.props
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
 
 // Ensure trailing slashes are included in the canonical URL for consistency
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`
@@ -33,6 +37,11 @@ const canonicalURL = new URL(pathname, Astro.site || 'https://usvisarequirements
     <meta property="og:title" content={ogTitle || title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:image" content="https://usvisarequirements.com/android-chrome-512x512.png" />
+    <meta name="twitter:card" content="summary" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {ld.map(o => <script is:inline type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, '\\u003c')} />)}
     <link rel="canonical" href={canonicalURL.href} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -45,12 +54,23 @@ const canonicalURL = new URL(pathname, Astro.site || 'https://usvisarequirements
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6703697182972972" crossorigin="anonymous"></script>
   </head>
   <body>
+    <nav class="top-nav" aria-label="Main">
+      <a href="/" class="brand">US Visa Requirements</a>
+      <a href="/us-visa-refusal-rates/">Refusal rates</a>
+      <a href="/us-travel-ban-countries/">Travel ban</a>
+      <a href="/us-visa-bond-countries/">Visa bonds</a>
+      <a href="/visa-waiver-countries/">ESTA countries</a>
+      <a href="/us-visa-fees/">Fees</a>
+    </nav>
     <slot />
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <p>Data sourced from <a href="https://travel.state.gov" rel="nofollow noreferrer">travel.state.gov</a></p>
-        <p>Updated monthly &middot; &copy; {new Date().getFullYear()}</p>
+        <p>Independent information site. Not a government website and not legal advice.</p>
+        <p>
+          <a href="/about/">About and sources</a> &middot; <a href="/privacy/">Privacy</a> &middot;
+          Facts last reviewed {reviewedLabel} &middot; &copy; {new Date().getFullYear()}
+        </p>
       </div>
     </footer>
   </body>

@@ -1,162 +1,111 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import { fetchAllRows } from '../../lib/supabase'
+import RateChart from '../../components/RateChart.astro'
+import { countries, visas, meta, status, indexable, inText, months, pct, latestRate, rateSentence, similar, reviewedLabel,
+  PROCLAMATION, BOND_RULE, RATES_SOURCE, type Country, type Visa } from '../../lib/visa'
 
-export async function getStaticPaths() {
-  const data = await fetchAllRows('visa_requirements', '*')
-
-  if (!data || data.length === 0) {
-    return []
-  }
-
-  return data.map((row: any) => ({
-    params: { country: row.country_slug, visa: row.visa_slug },
-    props: { row }
-  }))
+export function getStaticPaths() {
+  return countries.flatMap(country => visas.map(visa => ({ params: { country: country.slug, visa: visa.slug }, props: { country, visa } })))
 }
+const { country, visa } = Astro.props as { country: Country; visa: Visa }
+const s = status(country, visa)
+const n = inText(country)
+const visitor = visa.slug === 'b1-b2-tourist-visa'
+const rate = latestRate(country)
+const validity = country.validity[visa.slug]
+const bonded = visitor && !!country.bond
+const banned = s.label === 'Suspended'
+const exempt = s.tone === 'ok'
 
-const { row } = Astro.props
+const suffix = banned ? 'Travel Ban Status'
+  : bonded ? 'Bond and Refusal Rate'
+  : visitor && country.vwp ? 'ESTA or Visa?'
+  : visitor ? 'Requirements and Refusal Rate'
+  : 'Requirements and Fee'
+const title = `US ${visitor ? 'Tourist Visa (B1/B2)' : `${visa.short} Visa`} for ${country.name} Citizens: ${suffix}`
+const description = `${s.headline}. $${visa.fee} application fee${visitor && rate !== undefined ? `, ${pct(rate)} refusal rate in FY${meta.latest}` : ''}. Documents, steps and official sources, reviewed ${reviewedLabel}.`
 
-// JSON-LD structured data for SEO
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: `${row.visa_type} Requirements for ${row.country_name} Citizens`,
-  description: row.requirement_summary,
-  dateModified: row.last_updated,
-  author: {
-    '@type': 'Organization',
-    name: 'Visa Requirements Guide'
-  }
-}
-
-// FAQ Page JSON-LD structured data for Google Search rich snippets
-const faqJsonLd = row.faqs && row.faqs.length > 0 ? {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: row.faqs.map((faq: any) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer
-    }
-  }))
-} : null
+const site = 'https://usvisarequirements.com'
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, dateModified: meta.reviewed,
+    mainEntityOfPage: `${site}/${country.slug}/${visa.slug}/`,
+    author: { '@type': 'Organization', name: 'US Visa Requirements', url: `${site}/about/` } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'All countries', item: `${site}/` },
+    { '@type': 'ListItem', position: 2, name: country.name, item: `${site}/${country.slug}/` },
+    { '@type': 'ListItem', position: 3, name: visa.name },
+  ] },
+]
 ---
-
-<BaseLayout
-  title={`${row.country_name} Citizens: ${row.visa_type} Requirements`}
-  description={`${row.visa_type} requirements for ${row.country_name} citizens. Documents, fees, processing time, and official sources.`}
-  ogTitle={`${row.visa_type} for ${row.country_name} Citizens`}
->
-  <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  {faqJsonLd && <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />}
-
+<BaseLayout {title} {description} noindex={!indexable(country, visa)} {jsonLd}>
   <header class="site-header">
     <div class="hero-content">
-      <nav class="breadcrumb">
-        <a href="/">All Countries</a>
-        <span class="separator">›</span>
-        <a href={`/${row.country_slug}/`}>{row.country_name}</a>
-        <span class="separator">›</span>
-        <span>{row.visa_type}</span>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">All countries</a><span class="separator">›</span>
+        <a href={`/${country.slug}/`}>{country.name}</a><span class="separator">›</span>
+        <span>{visa.short}</span>
       </nav>
-      <h1>{row.visa_type} Requirements<br/>for {row.country_name} Citizens</h1>
-      <p class="subtitle">{row.requirement_summary}</p>
+      <h1>US {visa.name} for Citizens of {n}</h1>
+      <p class="subtitle">For {visa.purpose}.</p>
     </div>
   </header>
 
   <main class="site-main narrow">
-    {row.geo_summary && (
-      <section class="detail-section animate-in">
-        <h2>📌 Visa Overview</h2>
-        <div style="background: rgba(0, 0, 0, 0.03); padding: 1.5rem; border-radius: 8px; border-left: 4px solid #3b82f6; margin-bottom: 2rem;">
-          <p style="margin: 0; line-height: 1.6;">{row.geo_summary}</p>
-        </div>
+    <section class={`status status-${s.tone}`}>
+      <h2>{s.headline}</h2>
+      <p>{s.detail}</p>
+      {banned && <p>Source: <a href={PROCLAMATION}>Proclamation 10998 in the Federal Register</a>. The administration reviews the list every 180 days.</p>}
+      {bonded && !banned && <p>Source: <a href={BOND_RULE}>Visa Bond Program final rule, August 3, 2026</a>. See <a href="/us-visa-bond-countries/">how the bond works</a>.</p>}
+      {visitor && country.vwp && <p>See <a href="/visa-waiver-countries/">who can use an ESTA</a>.</p>}
+    </section>
+
+    <section class="detail-section">
+      <h2>Key facts</h2>
+      <table class="details-table"><tbody>
+        <tr><th>Application fee</th><td>${visa.fee}, non-refundable</td></tr>
+        {visa.extraCosts.length > 0 && <tr><th>Other costs</th><td>{visa.extraCosts.join('; ')}</td></tr>}
+        {bonded && <tr><th>Visa bond</th><td>$10,000, $15,000 or $20,000 if a visa is approved{banned ? '; applies where an exception to the suspension is granted' : ''}</td></tr>}
+        {visitor && rate !== undefined && <tr><th>Refusal rate</th><td>{pct(rate)} in fiscal year {meta.latest} (#{country.rank} highest of {meta.ranked})</td></tr>}
+        {bonded ? <tr><th>Visa validity</th><td>Bond-program visas are issued for 3 to 12 months</td></tr>
+          : validity && !exempt && <tr><th>Maximum visa validity</th><td>{months(validity)} for nationals of {n}, from the State Department reciprocity schedule as of June 2026{country.ban === 'partial' || banned ? '; may now be shorter' : ''}</td></tr>}
+        <tr><th>Length of stay</th><td>{visa.maxStay}</td></tr>
+      </tbody></table>
+    </section>
+
+    {visitor && rate !== undefined && (
+      <section class="detail-section">
+        <h2>How often are applicants from {n} refused?</h2>
+        <p>{rateSentence(country)}</p>
+        <RateChart {country} />
+        <p>This is a national average, not your personal odds. Officers decide each case on its own facts, and an application refused and later approved in the same year counts as approved.{country.vwp ? ` Because most travelers from ${n} use an ESTA, the people who apply for a B visa are often those who could not, which can push this rate up.` : ''}{banned ? ' These figures predate the current suspension.' : ''}</p>
+        <p><a href="/us-visa-refusal-rates/">Compare all {meta.ranked} nationalities</a> or read the <a href={RATES_SOURCE}>State Department report</a>.</p>
       </section>
     )}
 
-    <!-- Required Documents -->
-    <section class="detail-section animate-in">
-      <h2>📋 Required Documents</h2>
+    <section class="detail-section">
+      <h2>{banned ? 'Documents, if an exception applies to you' : exempt ? 'Documents, if you do need the visa' : 'Documents you need'}</h2>
       <ul class="documents-list">
-        {row.required_documents.map((doc: string) => (
-          <li>
-            <span class="check-icon">✓</span>
-            <span>{doc}</span>
-          </li>
-        ))}
+        {visa.docs.map(d => <li><span class="check-icon">✓</span><span>{d}</span></li>)}
       </ul>
     </section>
 
-    <!-- Key Details -->
-    <section class="detail-section animate-in" style="animation-delay: 100ms;">
-      <h2>📊 Key Details</h2>
-      <table class="details-table">
-        <tbody>
-          <tr>
-            <th>Processing Time</th>
-            <td>{row.processing_time}</td>
-          </tr>
-          <tr>
-            <th>Application Fee</th>
-            <td>
-              <span class="fee-badge">
-                💰 ${row.fee_usd} USD
-              </span>
-            </td>
-          </tr>
-          <tr>
-            <th>Visa Validity</th>
-            <td>{row.validity}</td>
-          </tr>
-        </tbody>
-      </table>
+    <section class="detail-section prose">
+      <h2>How to apply</h2>
+      <ol>{visa.steps.map(x => <li>{x}</li>)}{bonded && !banned && <li>If approved, wait for the officer’s instructions, then post the bond through the official payment platform.</li>}</ol>
+      <p>Most applicants now need an in-person interview, and waiting times vary widely by city. Check the <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html">official wait times</a> before booking travel.</p>
+      {visa.slug === 'h1b-work-visa' && <p>A $100,000 payment on some new H-1B petitions was ordered in September 2025 and extended in September 2026, but federal courts have blocked it and it was not being collected in late 2026. Appeals continue, so your employer should confirm the position before filing.</p>}
+      <p>A separate $250 “visa integrity fee” became law in 2025. As of late 2026 no start date for collecting it had been announced. See <a href="/us-visa-fees/">all current fees</a>.</p>
     </section>
 
-    <!-- Notes -->
-    {row.notes && (
-      <section class="detail-section animate-in" style="animation-delay: 200ms;">
-        <h2>ℹ️ Important Notes</h2>
-        <div class="note-callout">
-          <strong>Note:</strong> {row.notes}
-        </div>
-      </section>
-    )}
-
-    <!-- FAQs Section -->
-    {row.faqs && row.faqs.length > 0 && (
-      <section class="detail-section animate-in" style="animation-delay: 250ms;">
-        <h2>❓ Frequently Asked Questions</h2>
-        <div class="faq-accordion">
-          {row.faqs.map((faq: any, idx: number) => (
-            <details class="faq-item" open={idx === 0}>
-              <summary class="faq-question">
-                <span>{faq.question}</span>
-                <span class="faq-toggle"></span>
-              </summary>
-              <div class="faq-answer">
-                <p>{faq.answer}</p>
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-    )}
-
-    <!-- Source & Metadata -->
-    <section class="detail-section animate-in" style="animation-delay: 300ms;">
+    <section class="detail-section">
+      <h2>Other US visas for citizens of {n}</h2>
+      <ul class="chips">{visas.filter(v => v.slug !== visa.slug).map(v => <li><a href={`/${country.slug}/${v.slug}/`}>{v.name}</a></li>)}</ul>
+      <h2>Countries with a similar refusal rate</h2>
+      <ul class="chips">{similar(country).map(c => <li><a href={`/${c.slug}/${visa.slug}/`}>{c.name}</a></li>)}</ul>
       <div class="source-info">
-        <span>Source: <a href={row.source_url} rel="nofollow noreferrer">{row.source_url}</a></span>
-        <span>Last updated: {row.last_updated}</span>
+        <span>Official page: <a href={visa.source}>State Department</a></span>
+        <span>Reviewed {reviewedLabel}</span>
       </div>
     </section>
-
-    <!-- Navigation -->
-    <div style="margin-top: var(--space-xl);">
-      <a href={`/${row.country_slug}/`} class="back-link">← Back to {row.country_name}</a>
-    </div>
   </main>
 </BaseLayout>

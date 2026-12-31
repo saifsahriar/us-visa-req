@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { countries, pct, latestRate, meta, reviewedLabel, PROCLAMATION } from '../lib/visa'
+const full = countries.filter(c => c.ban === 'full'), partial = countries.filter(c => c.ban === 'partial'), imm = countries.filter(c => c.ban === 'immigrant')
+const total = full.length + partial.length + imm.length
+const title = `US Travel Ban Countries: Full List of ${total} and Which Visas Are Blocked`
+const description = `${full.length} countries face a full US entry suspension and ${partial.length} a partial one. See which visas are blocked, who is exempt, and what still works.`
+---
+<BaseLayout {title} {description}>
+  <header class="site-header"><div class="hero-content"><h1>US Travel Ban Countries</h1><p class="subtitle">{total} countries, reviewed {reviewedLabel}</p></div></header>
+  <main class="site-main narrow prose">
+    <section class="status status-info"><h2>Is the ban still in force?</h2>
+      <p>Yes, as of {reviewedLabel} we found no later proclamation changing it. Proclamation 10998 took effect on January 1, 2026 and has no end date. Officials must review the list every 180 days, so it can change.</p></section>
+    <h2>Full suspension: {full.length} countries</h2>
+    <p>All immigrant and nonimmigrant visas are suspended, including tourist, student and work visas.</p>
+    <ul class="chips">{full.map(c => <li><a href={`/${c.slug}/`}>{c.name}</a></li>)}</ul>
+    <p>The full suspension also covers people travelling on documents issued or endorsed by the Palestinian Authority.</p>
+    <h2>Partial suspension: {partial.length} countries</h2>
+    <p>Tourist and business (B-1/B-2), student (F, M), exchange (J) and all immigrant visas are suspended. Work visas such as H-1B, L-1 and O-1 are not blocked, but may be issued for a shorter period.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Country</th><th>Work visa rules</th><th class="num">B refusal rate, FY{meta.latest}</th></tr></thead>
+      <tbody>{partial.map(c => <tr><td><a href={`/${c.slug}/`}>{c.name}</a></td><td><a href={`/${c.slug}/h1b-work-visa/`}>H1B for {c.name}</a></td><td class="num">{latestRate(c) === undefined ? 'n/a' : pct(latestRate(c)!)}</td></tr>)}</tbody></table></div>
+    <h2>Immigrant visas only</h2>
+    <p>{imm.map(c => <a href={`/${c.slug}/`}>{c.name}</a>)}: the block on visitor, student and exchange visas was lifted, but immigrant visas remain suspended.</p>
+    <h2>Who is not affected</h2>
+    <ul>
+      <li>US permanent residents (green card holders)</li>
+      <li>Dual nationals travelling on a passport from a country that is not listed</li>
+      <li>Anyone who already held a valid visa on the effective date. The proclamation does not revoke existing visas.</li>
+      <li>Certain diplomatic and official visa holders</li>
+      <li>Athletes, coaches and support staff for the World Cup, Olympics and other designated events</li>
+      <li>People granted asylum in the US, and refugees already admitted</li>
+    </ul>
+    <p>National-interest exceptions can also be made case by case.</p>
+    <h2>Source</h2>
+    <p><a href={PROCLAMATION}>Proclamation 10998, Federal Register, December 19, 2025</a>. A separate State Department pause affects immigrant visas for a wider group of countries and is not covered here.</p>
+  </main>
+</BaseLayout>

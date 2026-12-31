@@ -1,0 +1,1784 @@
+[
+ {
+  "name": "Afghanistan",
+  "slug": "afghanistan",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Albania",
+  "slug": "albania",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 36,
+   "h1b-work-visa": 36,
+   "l1-intracompany-transfer-visa": 36,
+   "o1-extraordinary-ability-visa": 36
+  }
+ },
+ {
+  "name": "Algeria",
+  "slug": "algeria",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 24,
+   "h1b-work-visa": 36,
+   "l1-intracompany-transfer-visa": 36,
+   "o1-extraordinary-ability-visa": 36
+  }
+ },
+ {
+  "name": "Andorra",
+  "slug": "andorra",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Angola",
+  "slug": "angola",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Antigua and Barbuda",
+  "slug": "antigua-and-barbuda",
+  "validity": {}
+ },
+ {
+  "name": "Argentina",
+  "slug": "argentina",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 22,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Armenia",
+  "slug": "armenia",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Australia",
+  "slug": "australia",
+  "validity": {}
+ },
+ {
+  "name": "Austria",
+  "slug": "austria",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Azerbaijan",
+  "slug": "azerbaijan",
+  "validity": {
+   "b1-b2-tourist-visa": 12,
+   "f1-student-visa": 12,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Bahamas",
+  "slug": "bahamas",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Bahrain",
+  "slug": "bahrain",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Bangladesh",
+  "slug": "bangladesh",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Barbados",
+  "slug": "barbados",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 36,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Belarus",
+  "slug": "belarus",
+  "validity": {
+   "b1-b2-tourist-visa": 12,
+   "f1-student-visa": 12,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Belgium",
+  "slug": "belgium",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 21,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Belize",
+  "slug": "belize",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Benin",
+  "slug": "benin",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Bhutan",
+  "slug": "bhutan",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Bolivia",
+  "slug": "bolivia",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Bosnia and Herzegovina",
+  "slug": "bosnia-and-herzegovina",
+  "validity": {}
+ },
+ {
+  "name": "Botswana",
+  "slug": "botswana",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Brazil",
+  "slug": "brazil",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 48,
+   "h1b-work-visa": 24,
+   "l1-intracompany-transfer-visa": 24,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Brunei",
+  "slug": "brunei",
+  "validity": {}
+ },
+ {
+  "name": "Bulgaria",
+  "slug": "bulgaria",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Burkina Faso",
+  "slug": "burkina-faso",
+  "validity": {}
+ },
+ {
+  "name": "Burundi",
+  "slug": "burundi",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Cabo Verde",
+  "slug": "cabo-verde",
+  "validity": {}
+ },
+ {
+  "name": "Cambodia",
+  "slug": "cambodia",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 1,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Cameroon",
+  "slug": "cameroon",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "j1-exchange-visitor-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Canada",
+  "slug": "canada",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Central African Republic",
+  "slug": "central-african-republic",
+  "validity": {}
+ },
+ {
+  "name": "Chad",
+  "slug": "chad",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Chile",
+  "slug": "chile",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 24,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "China",
+  "slug": "china",
+  "validity": {
+   "f1-student-visa": 60,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 24,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Colombia",
+  "slug": "colombia",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Comoros",
+  "slug": "comoros",
+  "validity": {
+   "b1-b2-tourist-visa": 12,
+   "f1-student-visa": 12,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Congo (Brazzaville)",
+  "slug": "congo-brazzaville",
+  "validity": {}
+ },
+ {
+  "name": "Congo (Kinshasa)",
+  "slug": "congo-kinshasa",
+  "validity": {}
+ },
+ {
+  "name": "Costa Rica",
+  "slug": "costa-rica",
+  "validity": {}
+ },
+ {
+  "name": "Cote d'Ivoire",
+  "slug": "cote-d-ivoire",
+  "validity": {}
+ },
+ {
+  "name": "Croatia",
+  "slug": "croatia",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 24,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Cuba",
+  "slug": "cuba",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Cyprus",
+  "slug": "cyprus",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 48,
+   "h1b-work-visa": 48,
+   "l1-intracompany-transfer-visa": 48,
+   "o1-extraordinary-ability-visa": 48
+  }
+ },
+ {
+  "name": "Czech Republic",
+  "slug": "czech-republic",
+  "validity": {}
+ },
+ {
+  "name": "Denmark",
+  "slug": "denmark",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 49,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 48,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Djibouti",
+  "slug": "djibouti",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 12,
+   "h1b-work-visa": 36,
+   "l1-intracompany-transfer-visa": 36,
+   "o1-extraordinary-ability-visa": 36
+  }
+ },
+ {
+  "name": "Dominica",
+  "slug": "dominica",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Dominican Republic",
+  "slug": "dominican-republic",
+  "validity": {}
+ },
+ {
+  "name": "Ecuador",
+  "slug": "ecuador",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 29,
+   "h1b-work-visa": 24,
+   "l1-intracompany-transfer-visa": 24,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Egypt",
+  "slug": "egypt",
+  "validity": {
+   "b1-b2-tourist-visa": 60,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "El Salvador",
+  "slug": "el-salvador",
+  "validity": {}
+ },
+ {
+  "name": "Equatorial Guinea",
+  "slug": "equatorial-guinea",
+  "validity": {}
+ },
+ {
+  "name": "Eritrea",
+  "slug": "eritrea",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Estonia",
+  "slug": "estonia",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Eswatini",
+  "slug": "eswatini",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Ethiopia",
+  "slug": "ethiopia",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Fiji",
+  "slug": "fiji",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Finland",
+  "slug": "finland",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 11,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 36,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "France",
+  "slug": "france",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 20,
+   "h1b-work-visa": 36,
+   "l1-intracompany-transfer-visa": 17,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Gabon",
+  "slug": "gabon",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Gambia",
+  "slug": "gambia",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Georgia",
+  "slug": "georgia",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Germany",
+  "slug": "germany",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Ghana",
+  "slug": "ghana",
+  "validity": {
+   "b1-b2-tourist-visa": 60,
+   "f1-student-visa": 48,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Greece",
+  "slug": "greece",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 12,
+   "h1b-work-visa": 11,
+   "l1-intracompany-transfer-visa": 11,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Grenada",
+  "slug": "grenada",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Guatemala",
+  "slug": "guatemala",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 19,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Guinea-Bissau",
+  "slug": "guinea-bissau",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 15,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Guinea",
+  "slug": "guinea",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 36,
+   "h1b-work-visa": 36,
+   "l1-intracompany-transfer-visa": 36,
+   "o1-extraordinary-ability-visa": 36
+  }
+ },
+ {
+  "name": "Guyana",
+  "slug": "guyana",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Haiti",
+  "slug": "haiti",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Honduras",
+  "slug": "honduras",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Hungary",
+  "slug": "hungary",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Iceland",
+  "slug": "iceland",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "India",
+  "slug": "india",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 35,
+   "l1-intracompany-transfer-visa": 35,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Indonesia",
+  "slug": "indonesia",
+  "validity": {
+   "b1-b2-tourist-visa": 60,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Iran",
+  "slug": "iran",
+  "validity": {}
+ },
+ {
+  "name": "Iraq",
+  "slug": "iraq",
+  "validity": {
+   "b1-b2-tourist-visa": 12,
+   "f1-student-visa": 12,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Ireland",
+  "slug": "ireland",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 12,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Israel",
+  "slug": "israel",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 41,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 48,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Italy",
+  "slug": "italy",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 16,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Jamaica",
+  "slug": "jamaica",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Japan",
+  "slug": "japan",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Jordan",
+  "slug": "jordan",
+  "validity": {
+   "b1-b2-tourist-visa": 60,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Kazakhstan",
+  "slug": "kazakhstan",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 24,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Kenya",
+  "slug": "kenya",
+  "validity": {
+   "b1-b2-tourist-visa": 60,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Kiribati",
+  "slug": "kiribati",
+  "validity": {
+   "b1-b2-tourist-visa": 48,
+   "f1-student-visa": 36,
+   "h1b-work-visa": 36,
+   "l1-intracompany-transfer-visa": 36,
+   "o1-extraordinary-ability-visa": 36
+  }
+ },
+ {
+  "name": "Kosovo",
+  "slug": "kosovo",
+  "validity": {
+   "b1-b2-tourist-visa": 60,
+   "f1-student-visa": 24,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Kuwait",
+  "slug": "kuwait",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Kyrgyzstan",
+  "slug": "kyrgyzstan",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Laos",
+  "slug": "laos",
+  "validity": {}
+ },
+ {
+  "name": "Latvia",
+  "slug": "latvia",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 24,
+   "l1-intracompany-transfer-visa": 24,
+   "o1-extraordinary-ability-visa": 24
+  }
+ },
+ {
+  "name": "Lebanon",
+  "slug": "lebanon",
+  "validity": {
+   "b1-b2-tourist-visa": 60,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 36,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Lesotho",
+  "slug": "lesotho",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 56,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Liberia",
+  "slug": "liberia",
+  "validity": {
+   "b1-b2-tourist-visa": 36,
+   "f1-student-visa": 12,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Libya",
+  "slug": "libya",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 1,
+   "l1-intracompany-transfer-visa": 1,
+   "o1-extraordinary-ability-visa": 1
+  }
+ },
+ {
+  "name": "Liechtenstein",
+  "slug": "liechtenstein",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 7,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Lithuania",
+  "slug": "lithuania",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 24,
+   "h1b-work-visa": 24,
+   "l1-intracompany-transfer-visa": 24,
+   "o1-extraordinary-ability-visa": 24
+  }
+ },
+ {
+  "name": "Luxembourg",
+  "slug": "luxembourg",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Madagascar",
+  "slug": "madagascar",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Malawi",
+  "slug": "malawi",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Malaysia",
+  "slug": "malaysia",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Maldives",
+  "slug": "maldives",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 11,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Mali",
+  "slug": "mali",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Malta",
+  "slug": "malta",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Marshall Islands",
+  "slug": "marshall-islands",
+  "validity": {}
+ },
+ {
+  "name": "Mauritania",
+  "slug": "mauritania",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Mauritius",
+  "slug": "mauritius",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Mexico",
+  "slug": "mexico",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 48,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Micronesia",
+  "slug": "micronesia",
+  "validity": {}
+ },
+ {
+  "name": "Moldova",
+  "slug": "moldova",
+  "validity": {}
+ },
+ {
+  "name": "Monaco",
+  "slug": "monaco",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Mongolia",
+  "slug": "mongolia",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 36,
+   "h1b-work-visa": 36,
+   "l1-intracompany-transfer-visa": 36,
+   "o1-extraordinary-ability-visa": 36
+  }
+ },
+ {
+  "name": "Montenegro",
+  "slug": "montenegro",
+  "validity": {
+   "b1-b2-tourist-visa": 36,
+   "f1-student-visa": 24,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Morocco",
+  "slug": "morocco",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Mozambique",
+  "slug": "mozambique",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 12,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 12
+  }
+ },
+ {
+  "name": "Myanmar",
+  "slug": "myanmar",
+  "validity": {}
+ },
+ {
+  "name": "Namibia",
+  "slug": "namibia",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 24,
+   "h1b-work-visa": 24,
+   "l1-intracompany-transfer-visa": 24,
+   "o1-extraordinary-ability-visa": 24
+  }
+ },
+ {
+  "name": "Nauru",
+  "slug": "nauru",
+  "validity": {
+   "b1-b2-tourist-visa": 60,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Nepal",
+  "slug": "nepal",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 36,
+   "o1-extraordinary-ability-visa": 36
+  }
+ },
+ {
+  "name": "Netherlands",
+  "slug": "netherlands",
+  "validity": {
+   "f1-student-visa": 50,
+   "h1b-work-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "New Zealand",
+  "slug": "new-zealand",
+  "validity": {}
+ },
+ {
+  "name": "Nicaragua",
+  "slug": "nicaragua",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "l1-intracompany-transfer-visa": 60
+  }
+ },
+ {
+  "name": "Niger",
+  "slug": "niger",
+  "validity": {
+   "f1-student-visa": 3,
+   "l1-intracompany-transfer-visa": 3
+  }
+ },
+ {
+  "name": "Nigeria",
+  "slug": "nigeria",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3
+  }
+ },
+ {
+  "name": "North Korea",
+  "slug": "north-korea",
+  "validity": {}
+ },
+ {
+  "name": "North Macedonia",
+  "slug": "north-macedonia",
+  "validity": {}
+ },
+ {
+  "name": "Norway",
+  "slug": "norway",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60
+  }
+ },
+ {
+  "name": "Oman",
+  "slug": "oman",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "o1-extraordinary-ability-visa": 24
+  }
+ },
+ {
+  "name": "Pakistan",
+  "slug": "pakistan",
+  "validity": {
+   "f1-student-visa": 60,
+   "o1-extraordinary-ability-visa": 48
+  }
+ },
+ {
+  "name": "Palau",
+  "slug": "palau",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "h1b-work-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Panama",
+  "slug": "panama",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Papua New Guinea",
+  "slug": "papua-new-guinea",
+  "validity": {}
+ },
+ {
+  "name": "Paraguay",
+  "slug": "paraguay",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "l1-intracompany-transfer-visa": 60
+  }
+ },
+ {
+  "name": "Peru",
+  "slug": "peru",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "h1b-work-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Philippines",
+  "slug": "philippines",
+  "validity": {
+   "f1-student-visa": 60,
+   "l1-intracompany-transfer-visa": 36
+  }
+ },
+ {
+  "name": "Poland",
+  "slug": "poland",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "h1b-work-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Portugal",
+  "slug": "portugal",
+  "validity": {
+   "f1-student-visa": 28,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Qatar",
+  "slug": "qatar",
+  "validity": {
+   "f1-student-visa": 60,
+   "o1-extraordinary-ability-visa": 24
+  }
+ },
+ {
+  "name": "Romania",
+  "slug": "romania",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60
+  }
+ },
+ {
+  "name": "Russia",
+  "slug": "russia",
+  "validity": {}
+ },
+ {
+  "name": "Rwanda",
+  "slug": "rwanda",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Saint Kitts and Nevis",
+  "slug": "saint-kitts-and-nevis",
+  "validity": {}
+ },
+ {
+  "name": "Saint Lucia",
+  "slug": "saint-lucia",
+  "validity": {}
+ },
+ {
+  "name": "Saint Vincent and the Grenadines",
+  "slug": "saint-vincent-and-the-grenadines",
+  "validity": {}
+ },
+ {
+  "name": "Samoa",
+  "slug": "samoa",
+  "validity": {
+   "f1-student-visa": 36,
+   "h1b-work-visa": 36,
+   "l1-intracompany-transfer-visa": 36
+  }
+ },
+ {
+  "name": "San Marino",
+  "slug": "san-marino",
+  "validity": {}
+ },
+ {
+  "name": "Sao Tome and Principe",
+  "slug": "sao-tome-and-principe",
+  "validity": {}
+ },
+ {
+  "name": "Saudi Arabia",
+  "slug": "saudi-arabia",
+  "validity": {}
+ },
+ {
+  "name": "Senegal",
+  "slug": "senegal",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Serbia",
+  "slug": "serbia",
+  "validity": {
+   "f1-student-visa": 15
+  }
+ },
+ {
+  "name": "Seychelles",
+  "slug": "seychelles",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 12,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Sierra Leone",
+  "slug": "sierra-leone",
+  "validity": {}
+ },
+ {
+  "name": "Singapore",
+  "slug": "singapore",
+  "validity": {
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60
+  }
+ },
+ {
+  "name": "Slovakia",
+  "slug": "slovakia",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Slovenia",
+  "slug": "slovenia",
+  "validity": {
+   "h1b-work-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Solomon Islands",
+  "slug": "solomon-islands",
+  "validity": {}
+ },
+ {
+  "name": "Somalia",
+  "slug": "somalia",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "South Africa",
+  "slug": "south-africa",
+  "validity": {}
+ },
+ {
+  "name": "South Korea",
+  "slug": "south-korea",
+  "validity": {}
+ },
+ {
+  "name": "South Sudan",
+  "slug": "south-sudan",
+  "validity": {}
+ },
+ {
+  "name": "Spain",
+  "slug": "spain",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "h1b-work-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Sri Lanka",
+  "slug": "sri-lanka",
+  "validity": {}
+ },
+ {
+  "name": "Sudan",
+  "slug": "sudan",
+  "validity": {
+   "f1-student-visa": 3
+  }
+ },
+ {
+  "name": "Suriname",
+  "slug": "suriname",
+  "validity": {
+   "b1-b2-tourist-visa": 60,
+   "f1-student-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Sweden",
+  "slug": "sweden",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60
+  }
+ },
+ {
+  "name": "Switzerland",
+  "slug": "switzerland",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "h1b-work-visa": 48,
+   "l1-intracompany-transfer-visa": 48
+  }
+ },
+ {
+  "name": "Syria",
+  "slug": "syria",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Taiwan",
+  "slug": "taiwan",
+  "validity": {
+   "f1-student-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Tajikistan",
+  "slug": "tajikistan",
+  "validity": {
+   "f1-student-visa": 12,
+   "l1-intracompany-transfer-visa": 12
+  }
+ },
+ {
+  "name": "Tanzania",
+  "slug": "tanzania",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3
+  }
+ },
+ {
+  "name": "Thailand",
+  "slug": "thailand",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Timor-Leste",
+  "slug": "timor-leste",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Togo",
+  "slug": "togo",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Tonga",
+  "slug": "tonga",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Trinidad and Tobago",
+  "slug": "trinidad-and-tobago",
+  "validity": {}
+ },
+ {
+  "name": "Tunisia",
+  "slug": "tunisia",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Turkey",
+  "slug": "turkey",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Turkmenistan",
+  "slug": "turkmenistan",
+  "validity": {}
+ },
+ {
+  "name": "Tuvalu",
+  "slug": "tuvalu",
+  "validity": {
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3
+  }
+ },
+ {
+  "name": "Uganda",
+  "slug": "uganda",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Ukraine",
+  "slug": "ukraine",
+  "validity": {
+   "f1-student-visa": 36,
+   "l1-intracompany-transfer-visa": 36,
+   "o1-extraordinary-ability-visa": 36
+  }
+ },
+ {
+  "name": "United Arab Emirates",
+  "slug": "united-arab-emirates",
+  "validity": {}
+ },
+ {
+  "name": "United Kingdom",
+  "slug": "united-kingdom",
+  "validity": {}
+ },
+ {
+  "name": "Uruguay",
+  "slug": "uruguay",
+  "validity": {
+   "b1-b2-tourist-visa": 120,
+   "f1-student-visa": 60,
+   "h1b-work-visa": 60,
+   "l1-intracompany-transfer-visa": 60,
+   "o1-extraordinary-ability-visa": 60
+  }
+ },
+ {
+  "name": "Uzbekistan",
+  "slug": "uzbekistan",
+  "validity": {
+   "b1-b2-tourist-visa": 12,
+   "f1-student-visa": 12,
+   "h1b-work-visa": 12,
+   "l1-intracompany-transfer-visa": 12
+  }
+ },
+ {
+  "name": "Vanuatu",
+  "slug": "vanuatu",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Vatican City",
+  "slug": "vatican-city",
+  "validity": {}
+ },
+ {
+  "name": "Venezuela",
+  "slug": "venezuela",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3
+  }
+ },
+ {
+  "name": "Vietnam",
+  "slug": "vietnam",
+  "validity": {}
+ },
+ {
+  "name": "Yemen",
+  "slug": "yemen",
+  "validity": {
+   "h1b-work-visa": 3,
+   "l1-intracompany-transfer-visa": 3
+  }
+ },
+ {
+  "name": "Zambia",
+  "slug": "zambia",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ },
+ {
+  "name": "Zimbabwe",
+  "slug": "zimbabwe",
+  "validity": {
+   "b1-b2-tourist-visa": 3,
+   "f1-student-visa": 3,
+   "h1b-work-visa": 3,
+   "o1-extraordinary-ability-visa": 3
+  }
+ }
+]
