@@ -11,6 +11,7 @@ Static Astro site behind https://usvisarequirements.com. No database: all facts 
 
 `src/lib/visa.ts` holds fees, documents and the logic that decides each page's status.
 
+- Only country pages, B1/B2 pages and the all-country guides are indexed. Other country/visa pages are noindexed because they are near-duplicates; do not index them without unique facts.
 - `npm run build` builds the site. Pushing to `main` deploys it on Vercel.
 - `watch-visa-rules.yml` checks weekly and opens an issue when something needs review.
 - `indexnow.yml` submits the sitemap to Bing and others after each production deploy.

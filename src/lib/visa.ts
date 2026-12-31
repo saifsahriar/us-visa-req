@@ -165,10 +165,12 @@ export function status(c: Country, v: Visa): Status {
     detail: `${cap(n)} is not in the Visa Waiver Program, and its nationals are not subject to the current entry suspension for this visa.` }
 }
 
-/** Only pages with a fact specific to this country and visa belong in search. */
-export const indexable = (c: Country, v: Visa) =>
-  ['b1-b2-tourist-visa', 'f1-student-visa', 'h1b-work-visa'].includes(v.slug)
-  || v.slug in c.validity || !!c.ban || c.slug === 'canada' || c.compact
+/**
+ * Only B1/B2 country pages belong in search: they carry country-specific refusal history, bond and ESTA facts.
+ * Student and work pages differ between countries by a line or two (about 94% shared text), so they stay
+ * reachable but noindexed, and /us-visas/[visa]/ covers those searches instead.
+ */
+export const indexable = (v: Visa) => v.slug === 'b1-b2-tourist-visa'
 
 export const latestRate = (c: Country): number | undefined => (c.rates as Record<string, number>)[meta.latest]
 export const prevRate = (c: Country): number | undefined => (c.rates as Record<string, number>)[meta.prev]
