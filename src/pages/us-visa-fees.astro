@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { visas, reviewedLabel } from '../lib/visa'
+const title = 'US Visa Fees: What You Actually Pay for B1/B2, F1, H1B, J1, L1 and O1'
+const description = 'US visa application fees by type: $185 for visitor and student visas, $205 for H, L and O work visas. Plus SEVIS, ESTA, bonds and the $250 integrity fee.'
+---
+<BaseLayout {title} {description}>
+  <header class="site-header"><div class="hero-content"><h1>US Visa Fees</h1><p class="subtitle">Reviewed {reviewedLabel}</p></div></header>
+  <main class="site-main narrow prose">
+    <section class="status status-info"><h2>$185 for visitors and students, $205 for work visas that need a petition</h2>
+      <p>Almost every applicant pays, including children. You do not get it back if you are refused.</p></section>
+    <h2>Fees by visa type</h2>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Visa</th><th class="num">Application fee</th><th>Also expect</th></tr></thead>
+      <tbody>{visas.map(v => <tr><td>{v.name}</td><td class="num">${v.fee}</td><td>{v.extraCosts.join('; ') || (v.slug === 'b1-b2-tourist-visa' ? <a href="/us-visa-bond-countries/">A refundable bond for some nationalities</a> : 'None')}</td></tr>)}
+      <tr><td>ESTA (visa waiver)</td><td class="num">$40.62</td><td><a href="/visa-waiver-countries/">For eligible countries only</a></td></tr></tbody></table></div>
+    <h2>Is the $250 visa integrity fee being charged?</h2>
+    <p>Not as of late 2026. Congress created it in July 2025, but no start date for collection had been announced. If it begins, it would be added to the fees above, making a tourist visa $435.</p>
+    <h2>Issuance fees</h2>
+    <p>Some nationalities also pay a reciprocity fee after approval. It depends on your passport and visa class. Check the <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country.html">State Department reciprocity schedule</a>.</p>
+    <h2>Sources</h2>
+    <p><a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html">State Department visa fees</a>, <a href="https://www.ice.gov/sevis/i901">ICE SEVIS fee</a> and <a href="https://www.govinfo.gov/content/pkg/FR-2026-10-01/html/2026-20185.htm">CBP ESTA fee notice</a>.</p>
+  </main>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { countries, reviewedLabel } from '../lib/visa'
+const vwp = countries.filter(c => c.vwp), compact = countries.filter(c => c.compact)
+const title = `ESTA Countries: All ${vwp.length} in the US Visa Waiver Program`
+const description = `Citizens of ${vwp.length} countries can visit the US for up to 90 days with a $40.62 ESTA instead of a visa. Full list and who is excluded.`
+---
+<BaseLayout {title} {description}>
+  <header class="site-header"><div class="hero-content"><h1>ESTA Countries</h1><p class="subtitle">{vwp.length} countries in the Visa Waiver Program, reviewed {reviewedLabel}</p></div></header>
+  <main class="site-main narrow prose">
+    <section class="status status-ok"><h2>Up to 90 days, no visa interview</h2>
+      <p>Citizens of these countries can visit for tourism or business with an approved ESTA. It costs $40.62 on the official site, esta.cbp.dhs.gov. Lookalike sites charge more.</p></section>
+    <h2>The full list</h2>
+    <ul class="chips">{vwp.map(c => <li><a href={`/${c.slug}/b1-b2-tourist-visa/`}>{c.name}</a></li>)}</ul>
+    <h2>When an ESTA is not enough</h2>
+    <ul>
+      <li>You want to stay longer than 90 days. An ESTA stay cannot be extended.</li>
+      <li>You will study for a degree or work in the US.</li>
+      <li>Your ESTA was refused.</li>
+      <li>You have been to Cuba since January 12, 2021, or to Iran, Iraq, Libya, North Korea, Somalia, Sudan, Syria or Yemen since March 1, 2011, with limited exceptions.</li>
+      <li>You are also a national of Cuba, Iran, Iraq, North Korea, Sudan or Syria.</li>
+      <li>Your passport is not an electronic (biometric) one.</li>
+    </ul>
+    <h2>Others who do not need a visitor visa</h2>
+    <p><a href="/canada/">Canadian</a> citizens, and eligible citizens of {compact.map((c, i) => <>{i > 0 && (i === compact.length - 1 ? ' and ' : ', ')}<a href={`/${c.slug}/`}>{c.name}</a></>)}, are covered by separate arrangements.</p>
+    <h2>Sources</h2>
+    <p><a href="https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html">State Department, Visa Waiver Program</a>. Fee: <a href="https://www.govinfo.gov/content/pkg/FR-2026-10-01/html/2026-20185.htm">CBP notice, Federal Register, October 1, 2026</a>.</p>
+  </main>
+</BaseLayout>

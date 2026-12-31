@@ -763,3 +763,38 @@ ul, ol {
 .faq-answer p {
   margin: 0;
 }
+
+/* ---------- Navigation, status and data tables ---------- */
+.top-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 0.75rem 1.25rem; background: var(--color-primary-900); }
+.top-nav a { color: var(--color-primary-100); text-decoration: none; font-size: 0.9rem; padding: 0.25rem 0; }
+.top-nav a:hover { text-decoration: underline; }
+.top-nav .brand { font-weight: 700; color: #fff; margin-right: auto; }
+.status { border-left: 5px solid; border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
+.status h2 { margin: 0 0 0.5rem; font-size: 1.25rem; line-height: 1.35; }
+.status p { margin: 0; line-height: 1.6; }
+.status p + p { margin-top: 0.75rem; }
+.status-stop { background: #fef2f2; border-color: #dc2626; }
+.status-warn { background: #fffbeb; border-color: #d97706; }
+.status-ok { background: #ecfdf5; border-color: #059669; }
+.status-info { background: var(--color-primary-50); border-color: var(--color-primary-500); }
+.pill { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.pill-stop { background: #fee2e2; color: #991b1b; }
+.pill-warn { background: #fef3c7; color: #92400e; }
+.pill-ok { background: #d1fae5; color: #065f46; }
+.pill-info { background: var(--color-primary-100); color: var(--color-primary-700); }
+.prose p, .prose li { line-height: 1.7; }
+.prose p { margin-bottom: 1rem; }
+.prose ul, .prose ol { margin: 0 0 1rem 1.25rem; }
+.prose h2 { margin: 2rem 0 0.75rem; }
+.prose a, .status a, .data-table a, .detail-section p a { color: var(--color-primary-500); text-decoration: underline; }
+.table-wrap { overflow-x: auto; margin-bottom: 2rem; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--color-neutral-200); text-align: left; }
+.data-table .num { text-align: right; }
+.data-table th button { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; text-decoration: underline dotted; }
+.rate-chart { width: 100%; height: auto; display: block; margin: 1rem 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.chips a { display: inline-block; padding: 0.45rem 0.9rem; background: var(--color-neutral-100); border-radius: 999px; text-decoration: none; color: #374151; font-size: 0.9rem; }
+.chips a:hover { background: var(--color-neutral-200); }
+.search-input { padding-left: 1.5rem; }
+.country-card a { justify-content: space-between; gap: 0.5rem; }

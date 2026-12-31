@@ -1,0 +1,23 @@
+---
+import { meta, inText, type Country } from '../lib/visa'
+interface Props { country: Country }
+const { country } = Astro.props
+const pts = Object.entries(country.rates).map(([y, v]) => [Number(y), v] as const).sort((a, b) => a[0] - b[0]).slice(-10)
+const max = Math.max(10, ...pts.map(p => p[1]))
+const W = 640, H = 200, bw = W / Math.max(1, pts.length)
+---
+{pts.length > 2 && (
+  <svg class="rate-chart" viewBox={`0 0 ${W} ${H + 24}`} role="img"
+    aria-label={`B visa refusal rate for ${inText(country)}, fiscal years ${pts[0][0]} to ${pts.at(-1)![0]}`}>
+    {pts.map(([y, v], i) => {
+      const h = (v / max) * (H - 24)
+      return (
+        <g>
+          <rect x={i * bw + 6} y={H - h} width={bw - 12} height={h} rx="3" fill={String(y) === meta.latest ? '#3350b0' : '#a0b8f5'} />
+          <text x={i * bw + bw / 2} y={H - h - 6} text-anchor="middle" font-size="13" fill="#404040">{Math.round(v)}%</text>
+          <text x={i * bw + bw / 2} y={H + 18} text-anchor="middle" font-size="13" fill="#525252">{y}</text>
+        </g>
+      )
+    })}
+  </svg>
+)}

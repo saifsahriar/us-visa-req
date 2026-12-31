@@ -1,81 +1,62 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { fetchAllRows } from '../lib/supabase'
+import RateChart from '../components/RateChart.astro'
+import { countries, visas, meta, status, inText, months, pct, latestRate, rateSentence, similar, reviewedLabel, type Country } from '../lib/visa'
 
-const visaIcons: Record<string, string> = {
-  'b1-b2-tourist-visa': '✈️',
-  'f1-student-visa': '🎓',
-  'h1b-work-visa': '💼',
-  'j1-exchange-visitor-visa': '🤝',
-  'l1-intracompany-transfer-visa': '🏢',
-  'o1-extraordinary-ability-visa': '⭐',
+export function getStaticPaths() {
+  return countries.map(country => ({ params: { country: country.slug }, props: { country } }))
 }
-
-const visaDescriptions: Record<string, string> = {
-  'b1-b2-tourist-visa': 'Business & tourism travel to the US',
-  'f1-student-visa': 'Study at US academic institutions',
-  'h1b-work-visa': 'Specialty occupation employment',
-  'j1-exchange-visitor-visa': 'Cultural exchange & training programs',
-  'l1-intracompany-transfer-visa': 'Transfer within multinational companies',
-  'o1-extraordinary-ability-visa': 'Individuals with extraordinary talent',
-}
-
-export async function getStaticPaths() {
-  const data = await fetchAllRows('visa_requirements', 'country_name, country_slug, visa_type, visa_slug')
-
-  if (!data || data.length === 0) {
-    return []
-  }
-
-  const countries = [...new Map(data.map((r: any) => [r.country_slug, r])).values()]
-  return countries.map((c: any) => ({
-    params: { country: c.country_slug },
-    props: {
-      countryName: c.country_name,
-      visas: data.filter((r: any) => r.country_slug === c.country_slug)
-    }
-  }))
-}
-
-const { countryName, visas } = Astro.props
+const { country } = Astro.props as { country: Country }
+const n = inText(country)
+const s = status(country, visas[0])
+const rate = latestRate(country)
+const site = 'https://usvisarequirements.com'
+const title = `US Visa Requirements for ${country.name} Citizens: Status by Visa Type`
+const description = `${s.headline}.${rate !== undefined ? ` B-visa refusal rate: ${pct(rate)} in FY${meta.latest}.` : ''} Compare tourist, student and work visas for citizens of ${n}.`
+const jsonLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'All countries', item: `${site}/` },
+  { '@type': 'ListItem', position: 2, name: country.name },
+] }
 ---
-
-<BaseLayout
-  title={`US Visa Requirements for ${countryName} Citizens`}
-  description={`Complete US visa requirements for ${countryName} citizens. B1/B2 Tourist, F1 Student, H1B Work, and more visa types covered.`}
->
+<BaseLayout {title} {description} {jsonLd}>
   <header class="site-header">
     <div class="hero-content">
-      <nav class="breadcrumb">
-        <a href="/">All Countries</a>
-        <span class="separator">›</span>
-        <span>{countryName}</span>
-      </nav>
-      <h1>US Visa Requirements for<br/>{countryName} Citizens</h1>
-      <p class="subtitle">
-        {visas.length} visa types available. Select one to view full requirements, documents, and fees.
-      </p>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">All countries</a><span class="separator">›</span><span>{country.name}</span></nav>
+      <h1>US Visa Requirements for Citizens of {n}</h1>
+      <p class="subtitle">Reviewed {reviewedLabel}</p>
     </div>
   </header>
-
   <main class="site-main narrow">
-    <ul class="visa-list">
-      {visas.map((v: any) => (
-        <li class="visa-card">
-          <a href={`/${v.country_slug}/${v.visa_slug}/`}>
-            <span class="visa-icon">{visaIcons[v.visa_slug] || '📄'}</span>
-            <span class="visa-info">
-              <span class="visa-name">{v.visa_type}</span>
-              <span class="visa-desc">{visaDescriptions[v.visa_slug] || ''}</span>
-            </span>
-            <span class="chevron">›</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <section class={`status status-${s.tone}`}>
+      <h2>Visiting: {s.headline}</h2>
+      <p>{s.detail}</p>
+      {country.ban === 'immigrant' && <p>Entry on immigrant visas (green cards) remains suspended for nationals of {n} under Proclamation 10998.</p>}
+    </section>
 
-    <div style="margin-top: var(--space-2xl);">
-      <a href="/" class="back-link">← Back to all countries</a>
-    </div>
+    <section class="detail-section">
+      <h2>Status by visa type</h2>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Visa</th><th>Status</th><th class="num">Fee</th><th>Maximum validity</th></tr></thead>
+        <tbody>{visas.map(v => {
+          const st = status(country, v)
+          const val = v.slug === 'b1-b2-tourist-visa' && country.bond ? '3 to 12 months' : country.validity[v.slug] ? months(country.validity[v.slug]) : 'Check with embassy'
+          return <tr><td><a href={`/${country.slug}/${v.slug}/`}>{v.name}</a></td><td><span class={`pill pill-${st.tone}`}>{st.label}</span></td><td class="num">${v.fee}</td><td>{st.label === 'Suspended' || st.tone === 'ok' && v.slug !== 'b1-b2-tourist-visa' ? 'Not applicable' : val}</td></tr>
+        })}</tbody>
+      </table></div>
+    </section>
+
+    {rate !== undefined && (
+      <section class="detail-section">
+        <h2>Visitor visa refusal rate</h2>
+        <p>{rateSentence(country)} That ranks #{country.rank} from the highest.</p>
+        <RateChart {country} />
+        <p><a href="/us-visa-refusal-rates/">See the full ranking</a></p>
+      </section>
+    )}
+
+    <section class="detail-section">
+      <h2>Countries with a similar refusal rate</h2>
+      <ul class="chips">{similar(country, 8).map(c => <li><a href={`/${c.slug}/`}>{c.name}</a></li>)}</ul>
+    </section>
   </main>
 </BaseLayout>

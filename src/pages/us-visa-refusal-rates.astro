@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { countries, meta, status, visas, pct, latestRate, prevRate, inText, RATES_SOURCE } from '../lib/visa'
+const rows = countries.filter(c => latestRate(c) !== undefined).toSorted((a, b) => latestRate(b)! - latestRate(a)!)
+const moves = rows.filter(c => prevRate(c) !== undefined).map(c => ({ c, d: latestRate(c)! - prevRate(c)! }))
+const rose = moves.filter(m => m.d > 0).length
+// Very small nationalities swing wildly on a handful of applications, so name only widely searched ones here.
+const big = ['india', 'china', 'mexico', 'brazil', 'nigeria', 'pakistan', 'philippines', 'colombia', 'bangladesh', 'ghana', 'kenya', 'egypt', 'vietnam']
+const bigMoves = moves.filter(m => big.includes(m.c.slug)).toSorted((a, b) => b.d - a.d)
+const up = bigMoves[0], down = bigMoves.at(-1)!
+const title = `US Visa Refusal Rates by Country (FY${meta.latest}): All ${meta.ranked} Nationalities`
+const description = `Official B1/B2 visa refusal rates for ${meta.ranked} nationalities in fiscal year ${meta.latest}, compared with ${meta.prev}. Sort, search and download the table.`
+const jsonLd = { '@context': 'https://schema.org', '@type': 'Dataset', name: `US B visa adjusted refusal rates by nationality, FY2008 to FY${meta.latest}`,
+  description, url: 'https://usvisarequirements.com/us-visa-refusal-rates/', isBasedOn: RATES_SOURCE, temporalCoverage: `2008/${meta.latest}`,
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/', creator: { '@type': 'Organization', name: 'US Visa Requirements' },
+  distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: 'https://usvisarequirements.com/us-visa-refusal-rates.csv' } }
+---
+<BaseLayout {title} {description} {jsonLd}>
+  <header class="site-header"><div class="hero-content">
+    <h1>US Visa Refusal Rates by Country</h1>
+    <p class="subtitle">B1/B2 visitor visas, fiscal year {meta.latest}</p>
+  </div></header>
+  <main class="site-main narrow">
+    <section class="detail-section prose">
+      <p>The US refused a higher share of visitor visa applicants in {meta.latest} than in {meta.prev} for {rose} of {moves.length} nationalities. The median refusal rate was {pct(meta.median)}.</p>
+      <p>Among major applicant countries, {inText(up.c)} moved up the most, from {pct(prevRate(up.c)!)} to {pct(latestRate(up.c)!)}. {down.d < 0 ? `The best change was for ${inText(down.c)}, from ${pct(prevRate(down.c)!)} to ${pct(latestRate(down.c)!)}.` : ''}</p>
+      <p><a href="/us-visa-refusal-rates.csv" download>Download all years since 2008 (CSV)</a>. You may reuse it with a link to this page.</p>
+    </section>
+    <div class="search-wrapper"><input type="search" class="search-input" id="q" placeholder="Find a country" aria-label="Find a country" /></div>
+    <div class="table-wrap"><table class="data-table" id="t">
+      <thead><tr><th><button data-k="0">Country</button></th><th class="num"><button data-k="1">{meta.latest}</button></th><th class="num"><button data-k="2">{meta.prev}</button></th><th class="num"><button data-k="3">Change</button></th><th>Visitor visa status</th></tr></thead>
+      <tbody>{rows.map(c => {
+        const r = latestRate(c)!, p = prevRate(c), s = status(c, visas[0])
+        return <tr><td data-v={c.name}><a href={`/${c.slug}/b1-b2-tourist-visa/`}>{c.name}</a></td><td class="num" data-v={r}>{pct(r)}</td><td class="num" data-v={p ?? -1}>{p === undefined ? 'n/a' : pct(p)}</td><td class="num" data-v={p === undefined ? -999 : r - p}>{p === undefined ? 'n/a' : `${r - p >= 0 ? '+' : '−'}${Math.abs(r - p).toFixed(1)}`}</td><td><span class={`pill pill-${s.tone}`}>{s.label}</span></td></tr>
+      })}</tbody>
+    </table></div>
+    <section class="detail-section prose">
+      <h2>How to read these numbers</h2>
+      <ul>
+        <li>These are adjusted rates for B visas only. Student and work visas are not included.</li>
+        <li>An applicant refused first and approved later in the same year counts as approved.</li>
+        <li>Rates for Visa Waiver countries describe a small, unusual group, because most travelers there use an ESTA instead.</li>
+        <li>Very small countries can swing sharply on a few applications. A rate of 0% can mean nobody applied.</li>
+        <li>Change is in percentage points. Status shows the rules today, which may be newer than the refusal data.</li>
+      </ul>
+      <p>Source: <a href={RATES_SOURCE}>US Department of State, Adjusted Refusal Rate, B-Visas Only, by Nationality</a>. The multi-year table was compiled from <a href="https://en.wikipedia.org/wiki/Visa_Waiver_Program#Visa_refusal_rate">Wikipedia</a>, which tabulates those reports (CC BY-SA 4.0).</p>
+    </section>
+  </main>
+  <script>
+    const body = document.querySelector('#t tbody')!
+    const rows = [...body.querySelectorAll('tr')]
+    document.querySelector<HTMLInputElement>('#q')!.addEventListener('input', e => {
+      const q = (e.target as HTMLInputElement).value.trim().toLowerCase()
+      rows.forEach(r => { r.hidden = !r.cells[0].textContent!.toLowerCase().includes(q) })
+    })
+    let last = '1', dir = -1
+    document.querySelectorAll<HTMLButtonElement>('#t button').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.k!
+      dir = k === last ? -dir : k === '0' ? 1 : -1
+      last = k
+      const v = (r: HTMLTableRowElement) => r.cells[Number(k)].dataset.v!
+      rows.sort((x, y) => dir * (k === '0' ? v(x).localeCompare(v(y)) : Number(v(x)) - Number(v(y))))
+      body.append(...rows)
+    }))
+  </script>
+</BaseLayout>

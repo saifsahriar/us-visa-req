@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { countries, longDate, pct, latestRate, meta, reviewedLabel, BOND_RULE } from '../lib/visa'
+const rows = countries.filter(c => c.bond)
+const both = rows.filter(c => c.ban === 'partial' || c.ban === 'full').length
+const title = `US Visa Bond Countries: All ${rows.length}, Amounts and Refund Rules`
+const description = `Nationals of ${rows.length} countries must post a $10,000, $15,000 or $20,000 bond for a US B1/B2 visa. Full list with start dates, and how to get the money back.`
+---
+<BaseLayout {title} {description}>
+  <header class="site-header"><div class="hero-content"><h1>US Visa Bond Countries</h1><p class="subtitle">{rows.length} countries, reviewed {reviewedLabel}</p></div></header>
+  <main class="site-main narrow prose">
+    <section class="status status-warn"><h2>The bond is $10,000, $15,000 or $20,000</h2>
+      <p>It applies to B-1/B-2 visitor visas only. The consular officer sets the amount at your interview. The pilot’s old $5,000 tier no longer exists.</p>
+      <p>Never pay before an officer tells you to, and never through a third-party site.</p></section>
+    <h2>Countries on the list</h2>
+    <p>{both} of these {rows.length} countries are also under the <a href="/us-travel-ban-countries/">travel ban</a>, so the bond only matters there if an exception applies.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th>Country</th><th>Bond since</th><th>Visitor visas</th><th class="num">Refusal rate, FY{meta.latest}</th></tr></thead>
+      <tbody>{rows.map(c => { const ban = c.ban === 'partial' || c.ban === 'full'; return <tr><td><a href={`/${c.slug}/b1-b2-tourist-visa/`}>{c.name}</a></td><td>{longDate(c.bond!)}</td><td><span class={`pill pill-${ban ? 'stop' : 'warn'}`}>{ban ? 'Suspended' : 'Open with bond'}</span></td><td class="num">{latestRate(c) === undefined ? 'n/a' : pct(latestRate(c)!)}</td></tr> })}</tbody></table></div>
+    <h2>How you get the money back</h2>
+    <p>The bond is canceled if you leave the US on time and follow its terms, or if the visa expires without being used.</p>
+    <p>You can lose it if you:</p>
+    <ul><li>stay past your authorized date</li><li>file late to extend or change your status</li><li>do not leave within 10 days after a timely extension request is denied</li><li>apply for asylum</li></ul>
+    <h2>Other conditions</h2>
+    <ul><li>You must enter and leave through a commercial airport. US preclearance airports count.</li><li>Visas issued under the program are valid for 3 to 12 months.</li><li>You cannot apply for a waiver. An officer may recommend one.</li></ul>
+    <h2>Sources</h2>
+    <p>Rules: <a href={BOND_RULE}>Visa Bond Program final rule, Federal Register, August 3, 2026</a>. The State Department keeps the <a href="https://travel.state.gov/content/travel/en/News/visas-news/countries-subject-to-visa-bonds.html">official country list</a> and can add countries with 15 days’ notice, so check it before you apply. Our list was cross-checked against two published copies from October 2026.</p>
+  </main>
+</BaseLayout>

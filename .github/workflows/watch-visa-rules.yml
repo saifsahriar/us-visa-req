@@ -1,0 +1,28 @@
+name: Watch visa rules
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  actions: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/check_updates.py > report.md
+      - name: Open or update the review issue
+        run: |
+          [ -s report.md ] || exit 0
+          n=$(gh issue list --state open --search 'in:title "Visa data needs review"' --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue edit "$n" --body-file report.md; else gh issue create --title "Visa data needs review" --body-file report.md; fi
+      - name: Stop GitHub disabling this schedule after 60 quiet days
+        if: always()
+        run: gh workflow enable watch-visa-rules.yml
